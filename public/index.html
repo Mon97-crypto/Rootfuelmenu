@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Root Fuel Menu</title>
+<meta name="description" content="Root Fuel, protein rich healthy café on Sarjapura Road, Bengaluru. See every dish with its price and protein, build your plate and send your order.">
+<link rel="icon" href="/img/logo.webp" type="image/webp">
+<link rel="preload" href="/api/menu" as="fetch" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, earthy, confident café; appetite first, numbers honest.
+   IDEA: a soil cross-section. Plates on the surface, each menu group a deeper stratum, one root grows down as you read.
+   PICTURE: the signature red velvet bowl, full bleed, slowly breathing; real photos of 30 menu dishes.
+   COLOUR+TYPE: forest #0e2419 ground, butter #f1d77a (their label yellow) accent, cream ink; Fraunces + Caveat (their script labels) + DM Sans.
+   LAYOUT: hero, sticky strata nav + filters, sections with photo cards then a price list, plate drawer; phones get row cards and one-line controls. */
+:root{color-scheme:dark;--bg:#0e2419;--bg2:#12301f;--bg3:#173a27;--ink:#f3ecd9;--mute:#b9c4b4;--line:#2c4a37;--acc:#f1d77a;--veg:#3fae5a;--egg:#e2a93b;--nv:#d0573c;--root:#c9a77a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:124px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+.script{font-family:Caveat,cursive;font-weight:700;color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dot{display:inline-grid;place-items:center;width:14px;height:14px;border:1.5px solid currentColor;border-radius:3px;flex:none;background:#fff}
+.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.dot.v{color:var(--veg)}.dot.e{color:var(--egg)}.dot.n{color:var(--nv)}
+.dot.n::after{border-radius:0;width:0;height:0;background:none;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){html{scroll-padding-top:112px}}
+</style>
+</head><body>
+
+<style>
+.hero{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero img.bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:70% 50%;animation:breathe 18s ease-in-out infinite alternate;transform-origin:72% 55%}
+@keyframes breathe{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,26,17,.94) 0%,rgba(9,26,17,.72) 38%,rgba(9,26,17,0) 66%),linear-gradient(0deg,var(--bg) 0%,rgba(14,36,25,0) 30%)}
+.seeds{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.seeds i{position:absolute;width:5px;height:3px;border-radius:50%;background:#2a2622;box-shadow:0 0 0 1px rgba(255,255,255,.06);opacity:.85;animation:drift linear infinite}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(14px,-22px) rotate(160deg)}100%{transform:translate(0,0) rotate(360deg)}}
+.hin{padding:clamp(28px,6vw,72px) max(5vw,18px) clamp(40px,6vw,80px);max-width:640px}
+.mark{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.mark img{width:112px;height:112px;border-radius:50%;flex:none;box-shadow:0 0 0 4px rgba(241,215,122,.35),0 12px 30px rgba(0,0,0,.4)}
+.mark div{font-size:15px;color:var(--mute);line-height:1.4}
+.mark b{display:block;color:var(--ink);font-size:16px}
+.hero h1{font-size:clamp(48px,10vw,104px);letter-spacing:-.01em}
+.hero .script{font-size:clamp(28px,4vw,38px);display:block;margin:6px 0 14px}
+.hero p{font-size:17px;max-width:46ch;color:#dfe6d7;margin:0 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:700}
+.facts a{color:var(--acc)}
+.sig{position:absolute;right:max(4vw,14px);bottom:clamp(20px,5vw,56px);background:rgba(10,28,18,.78);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:12px 16px;max-width:280px}
+.sig small{display:block;color:var(--mute);font-size:13px}
+.sig strong{font-family:Fraunces,serif;font-size:19px;display:block;margin:2px 0}
+.sig span{color:var(--acc);font-weight:700}
+@media(max-width:760px){
+ .hero{min-height:auto;display:flex;flex-direction:column;align-items:stretch}
+ .hero img.bg{position:relative;inset:auto;height:68vw;max-height:440px;order:-1;object-position:84% 50%;display:block;z-index:0}
+ .hero::before{z-index:1;pointer-events:none;background:linear-gradient(0deg,var(--bg) 0,rgba(14,36,25,0) 38%) top/100% 68vw no-repeat}
+ .seeds{z-index:1}
+ .hin{position:relative;z-index:2;margin-top:-72px;padding:0 18px 22px}
+ .mark{gap:12px;margin-bottom:12px}.mark img{width:86px;height:86px}
+ .hero h1{font-size:52px}.hero .script{font-size:29px;margin:4px 0 10px}.hero p{font-size:16px;margin-bottom:16px}
+ .facts{font-size:13px;gap:6px 14px}
+ .sig{position:relative;z-index:2;right:auto;bottom:auto;margin:0 18px 18px;max-width:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+ .sig small{width:100%}.sig strong{font-size:17px}}
+</style>
+<header class="hero" id="top">
+  <img class="bg" src="/img/hero.webp" alt="High protein platter: sliced grilled chicken breast, halved boiled eggs and seared paneer on rocket with cherry tomatoes" fetchpriority="high">
+  <div class="seeds" id="seeds"></div>
+  <div class="hin">
+    <div class="mark">
+      <img src="/img/logo.webp" alt="Root Fuel logo with the Kannada name ರೂಟ್ ಫ್ಯುಯೆಲ್, High protein healthy cafe, meals, bowls, shakes" width="480" height="480">
+      <div><b>Protein rich healthy café</b>Meals · Bowls · Shakes</div>
+    </div>
+    <h1>Root Fuel</h1>
+    <span class="script">Fuel your day naturally</span>
+    <p>Fresh, protein-rich meals, nourishing bowls and natural smoothies, made with wholesome ingredients. Pick your goal below, build your plate, and see exactly what you're eating.</p>
+    <div class="facts"><span><b id="nItems">136</b> dishes</span><span id="priceRange"><b>₹25</b> to <b>₹349</b></span><span>Sarjapura Rd, behind Max, near Cult Fit</span><a data-phone href="tel:+918147434443">+91 81474 34443</a></div>
+  </div>
+  <div class="sig" id="sig"><small>On the plate above · High protein platter, 200 g</small><strong>Paneer, chicken &amp; egg</strong><span>₹225</span></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:rgba(14,36,25,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.strata,.tools{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-inline:max(5vw,14px)}
+.strata::-webkit-scrollbar,.tools::-webkit-scrollbar{display:none}
+.strata{padding-top:10px;padding-bottom:6px}
+.strata a{flex:none;text-decoration:none;color:var(--mute);font-size:14px;padding:0 13px;border-radius:999px;min-height:40px;display:flex;align-items:center;gap:6px}
+.strata a.on{color:#132a1c;background:var(--acc);font-weight:700}
+.strata a i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.tools{flex-wrap:wrap;gap:8px;align-items:center;padding-top:4px;padding-bottom:10px}
+.tools input{flex:1 1 200px;max-width:320px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 12px;font:16px "DM Sans",sans-serif}
+.chip{flex:none;height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:14px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--bg3);border-color:var(--acc);color:var(--acc)}
+@media(max-width:600px){
+ .strata{padding:6px 12px 2px;gap:2px}.strata a{font-size:13px;padding:0 11px;min-height:38px}
+ .tools{flex-wrap:nowrap;padding:4px 12px 8px}
+ .tools input{flex:0 0 150px;height:40px;font-size:16px}
+ .chip{height:40px;padding:0 11px;font-size:13px}}
+</style>
+<nav class="bar" aria-label="Menu sections">
+  <div class="strata" id="strata"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search dishes" aria-label="Search the menu">
+    <button class="chip" data-f="v" aria-pressed="false"><span class="dot v"></span>Veg</button>
+    <button class="chip" data-f="e" aria-pressed="false"><span class="dot e"></span>Egg</button>
+    <button class="chip" data-f="n" aria-pressed="false"><span class="dot n"></span>Non-veg</button>
+    <button class="chip" data-f="hp" aria-pressed="false">20 g+ protein</button>
+    <button class="chip" data-f="lo" aria-pressed="false">Under ₹150</button>
+  </div>
+</nav>
+
+<style>
+main{position:relative;padding-bottom:120px}
+main{min-height:80vh}
+.empty button{display:block;margin:16px auto 0;height:44px;padding:0 20px;border-radius:11px;border:1px solid var(--acc);background:none;color:var(--acc);font-weight:700}
+.ph.none{display:grid;place-items:center;color:var(--root)}.ph.none svg{width:38%;opacity:.55}
+.strata a.adm{margin-left:auto;border:1px solid var(--line)}
+#rootsvg{position:absolute;left:0;top:0;width:70px;height:100%;pointer-events:none;overflow:visible}
+.layer{padding:clamp(26px,4vw,52px) max(5vw,18px) 8px clamp(56px,7vw,96px);position:relative}
+.layer + .layer{border-top:1px dashed var(--line)}
+.lh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.lh .script{font-size:28px}
+.depth{font-size:13px;color:var(--mute)}
+.sec{margin:22px 0 30px;max-width:1240px}
+.sec h2{font-size:clamp(26px,3.6vw,40px);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2 small{font:500 13px "DM Sans",sans-serif;color:var(--acc);background:rgba(241,215,122,.1);padding:3px 9px;border-radius:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px;margin:16px 0 8px}
+.card{background:rgba(18,48,31,.82);backdrop-filter:blur(2px)}
+.card.mini .ph{aspect-ratio:16/11}
+.card.mini .ct h3{font-size:17.5px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.card.in{opacity:1;transform:none}
+.ph{aspect-ratio:4/3;overflow:hidden;background:#173a27}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.06) rotate(.6deg)}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ct{display:flex;gap:8px;align-items:flex-start}
+.ct .dot{margin-top:5px}
+.ct h3{font-size:19px;flex:1}
+.pr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.x{font-size:14px;color:var(--mute);margin:0}
+.mac{display:flex;gap:4px 6px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.mac span{white-space:nowrap}
+.pm{margin-top:auto;display:flex;align-items:center;gap:10px}
+.meter{flex:1;height:6px;border-radius:3px;background:#0b1d14;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--root),var(--acc));border-radius:3px;transition:width 1.2s .2s}
+.card.in .meter i{width:var(--w)}
+.add{width:44px;height:44px;border-radius:12px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-size:22px;line-height:1;flex:none;display:grid;place-items:center}
+.add.has{background:var(--acc);color:#132a1c;font-size:15px;font-weight:700}
+.list{list-style:none;margin:6px 0 0;padding:0;columns:2 380px;column-gap:44px}
+.list li{break-inside:avoid;display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid rgba(44,74,55,.55)}
+.list .nm{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.list .nm span{overflow-wrap:anywhere}
+.list .nm em{font-style:normal;font-size:12px;color:var(--acc);white-space:nowrap}
+.list .add{width:40px;height:40px;border-radius:10px;font-size:18px}
+.note{font-size:13px;color:var(--mute)}
+.empty{padding:60px max(5vw,18px);text-align:center;color:var(--mute);display:none}
+@media(max-width:600px){
+ .layer{padding:22px 14px 4px 36px}
+ .lh .script{font-size:26px}
+ .sec{margin:16px 0 22px}
+ .cards{grid-template-columns:1fr;gap:10px;margin:12px 0 6px}
+ .card{flex-direction:row;border-radius:14px;min-height:118px}
+ .card.mini{min-height:92px}.card.mini .ph{flex-basis:92px;aspect-ratio:auto}.card.mini .ct h3{font-size:16px}
+ .ph{flex:0 0 112px;aspect-ratio:auto}
+ .cb{padding:10px 12px;gap:4px}
+ .ct h3{font-size:16.5px}
+ .x{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .mac{font-size:12px}
+ .pm .add{width:42px;height:42px}
+ .list li{padding:3px 0;gap:8px;font-size:15px}
+ .list .nm .note{display:none}}
+</style>
+
+<style>
+#float{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#float .f{position:absolute;will-change:transform}
+.seeds .hf{position:absolute}.seeds .hf span{display:block;width:100%;height:100%}
+.seeds .hf svg,#float .f svg{display:block;width:100%;height:100%;animation:bob var(--d,22s) ease-in-out infinite alternate;stroke:#e4c97e;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:var(--o,.14)}
+@keyframes bob{0%{transform:translate(0,0) rotate(var(--r0,0deg))}100%{transform:translate(var(--dx,18px),var(--dy,-26px)) rotate(var(--r1,14deg))}}
+.hero,.bar,main,footer{position:relative;z-index:1}
+.bar{z-index:20}
+.layer{background:transparent}
+@media(max-width:600px){#float .f:nth-child(5n){display:none}.seeds .hf{position:absolute}.seeds .hf span{display:block;width:100%;height:100%}
+.seeds .hf svg,#float .f svg{opacity:calc(var(--o,.14)*.8)}}
+</style>
+<div id="float" aria-hidden="true"></div>
+<main id="main">
+  <svg id="rootsvg" aria-hidden="true"></svg>
+  <div id="layers"></div>
+  <p class="empty" id="empty" style="display:block">Loading the menu…</p>
+</main>
+
+<style>
+footer{background:#0a1b12;padding:48px max(5vw,18px) 140px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;border-top:1px solid var(--line)}
+footer h3{font-size:22px;margin-bottom:8px}footer p{margin:0;color:var(--mute);font-size:15px}footer a{color:var(--acc)}
+footer .flogo{width:110px;height:110px;border-radius:50%}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}.legend span{display:flex;gap:8px;align-items:center}
+</style>
+<footer>
+  <div><img class="flogo" src="/img/logo.webp" alt="Root Fuel logo" width="480" height="480" loading="lazy"><h3 class="script" style="font-size:32px;margin-top:10px">Thank you, visit again</h3><p>Good food is the foundation of a healthier, happier life.</p></div>
+  <div><h3>Find us</h3><p>Sarjapura Rd, behind Max, near Cult Fit,<br>Choudadenahalli, Chambenahalli,<br>Bengaluru, Karnataka 562125</p></div>
+  <div><h3>Call or order</h3><p><a data-phone href="tel:+918147434443">+91 81474 34443</a><br>Build your plate here, then send it to this number on WhatsApp.</p></div>
+  <div><h3>Reading the menu</h3><div class="legend"><span><span class="dot v"></span>Vegetarian</span><span><span class="dot e"></span>Contains egg</span><span><span class="dot n"></span>Chicken</span><span>kcal · protein · carbs are the café's own figures, shown where listed.</span></div></div>
+</footer>
+
+<style>
+.plate{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:30;width:min(560px,calc(100% - 20px));background:#f3ecd9;color:#14281b;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.plate.show{transform:translate(-50%,0)}
+.ps{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;width:100%;background:none;border:0;text-align:left;min-height:56px}
+.ps .bowl{width:34px;height:34px;flex:none}
+.ps b{font-family:Fraunces,serif;font-size:18px}
+.ps .sum{flex:1;font-size:14px;color:#3b4d40}
+.ps .tot{font-weight:700;font-size:18px;white-space:nowrap}
+.pd{display:none;padding:0 16px 14px;max-height:55vh;overflow:auto;overscroll-behavior:contain}
+.plate.open .pd{display:block}
+.pd ul{list-style:none;margin:0 0 10px;padding:0}
+.pd li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ddd2b6;font-size:15px}
+.pd li span{flex:1}
+.q{display:flex;align-items:center;gap:4px}
+.q button{width:38px;height:38px;border-radius:9px;border:1px solid #b9ab86;background:#fff8e6;font-size:17px}
+.pa{display:flex;gap:8px;flex-wrap:wrap}
+.pa button,.pa a{height:46px;border-radius:11px;padding:0 16px;border:0;font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+.pa .cp{background:#14281b;color:#f1d77a;flex:1 0 180px}.pa .clr{flex:1 0 auto}.pa .clr{background:transparent;border:1px solid #b9ab86}
+.pd small{display:block;color:#5a6a5e;margin-top:8px;font-size:13px}
+@media(max-width:600px){.plate{width:calc(100% - 16px);border-radius:16px}.ps{padding:8px 12px}.ps .sum{font-size:13px}}
+</style>
+<aside class="plate" id="plate" aria-live="polite">
+  <button class="ps" id="ptoggle" aria-expanded="false">
+    <svg class="bowl" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18h32a16 14 0 0 1-32 0z" fill="#14281b"/><circle cx="14" cy="15" r="4" fill="#a8304e"/><circle cx="22" cy="13" r="4.5" fill="#f1d77a"/><circle cx="29" cy="16" r="3.5" fill="#3fae5a"/></svg>
+    <span class="sum"><b>Your plate</b><br><span id="psum">0 items</span></span>
+    <span class="tot" id="ptot">₹0</span>
+  </button>
+  <div class="pd"><ul id="plist"></ul>
+    <div class="pa"><a class="cp" id="pwa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="clr" id="pcopy">Copy order</button><button class="clr" id="pclear">Clear</button></div>
+    <small>Your order goes to <span data-phone>+91 81474 34443</span>. Protein and kcal count only dishes the café lists them for.</small>
+  </div>
+</aside>
+
+<script>
+(async()=>{
+const NOPHOTO='<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30h48a24 20 0 0 1-48 0zM20 50h20M22 22c-3-4 3-6 0-10M32 22c-3-4 3-6 0-10M42 22c-3-4 3-6 0-10"/></svg>';
+document.addEventListener("error",e=>{const ph=e.target.closest&&e.target.closest(".ph");if(ph){ph.classList.add("none");ph.innerHTML=NOPHOTO}},true);
+const emptyEl=document.getElementById("empty");let DATA;
+try{const res=await fetch("/api/menu");if(!res.ok)throw 0;DATA=await res.json()}
+catch(e){emptyEl.innerHTML='The menu could not be loaded. Check your connection.<button type="button">Try again</button>';emptyEl.querySelector("button").onclick=()=>location.reload();return}
+emptyEl.style.display="none";emptyEl.textContent="Nothing matches that. Try another word or clear a filter.";
+const MENU=DATA.sections.filter(s=>s.items.length),PHONE=DATA.phone;
+const showPhone=PHONE.replace(/^\+91(\d{5})(\d{5})$/,"+91 $1 $2");
+document.querySelectorAll("[data-phone]").forEach(a=>{a.textContent=showPhone;if(a.href)a.href="tel:"+PHONE});
+const LAYERS=[["Signature","Topsoil","#f1d77a"],["Protein","The muscle layer","#d98b5f"],["Meals","Home-style bedrock","#c9a77a"],["Light","Fresh greens","#7fc08a"],["Morning","First light","#e9b8c4"],["Sip","Groundwater","#8fc6d6"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all=[];MENU.forEach(s=>s.items.forEach(it=>{it.sec=s.name;all.push(it)}));
+document.getElementById("nItems").textContent=all.length;
+{const ps=all.map(i=>i.pr),b=document.querySelectorAll("#priceRange b");if(ps.length){b[0].textContent="₹"+Math.min(...ps);b[1].textContent="₹"+Math.max(...ps)}
+const top=all.find(i=>i.id==="high-protein-5"),sig=document.getElementById("sig");if(top){sig.querySelector("strong").textContent=top.n;sig.querySelector("span").textContent="₹"+top.pr}else sig.remove()}
+const DN={v:"Vegetarian",e:"Contains egg",n:"Chicken"};
+const mac=it=>[it.k?`<span>${it.k} kcal</span>`:"",it.p?`<span style="color:var(--acc)">${it.p} g protein</span>`:"",it.c?`<span>${it.c} g carbs</span>`:""].filter(Boolean).join("<span>·</span>");
+const card=it=>`<article class="card${it.x||it.k?"":" mini"}" data-id="${it.id}">${it.img?`<div class="ph"><img loading="lazy" src="${esc(/[/]/.test(it.img)?it.img:`/img/${it.img}.webp`)}" alt="${esc(it.n)}" width="560" height="560"></div>`:`<div class="ph none">${NOPHOTO}</div>`}<div class="cb"><div class="ct"><span class="dot ${it.d}" title="${DN[it.d]}"></span><h3>${esc(it.n)}</h3><span class="pr">₹${it.pr}</span></div>${it.x?`<p class="x">${esc(it.x)}</p>`:""}<div class="mac">${mac(it)}</div><div class="pm">${it.p?`<div class="meter" title="${it.p} g protein"><i style="--w:${Math.min(100,it.p/40*100)}%"></i></div>`:`<span class="note" style="flex:1">${it.sig?"House signature":DN[it.d]}</span>`}<button class="add" data-add="${it.id}" aria-label="Add ${esc(it.n)} to plate">+</button></div></div></article>`;
+document.getElementById("layers").innerHTML=LAYERS.map(([L,sub,c])=>{const secs=MENU.filter(s=>s.layer===L);if(!secs.length)return "";return `<section class="layer" id="${L.toLowerCase()}" data-layer="${L}" style="--c:${c}"><div class="lh"><span class="script" style="color:${c}">${sub}</span><span class="depth">${secs.length} section${secs.length===1?"":"s"} · ${(n=>n+(n===1?" dish":" dishes"))(secs.reduce((a,s)=>a+s.items.length,0))}</span></div>${secs.map(s=>`<div class="sec" id="${s.id}"><h2>${esc(s.name)}${s.note?`<small>${esc(s.note)}</small>`:""}</h2><div class="cards">${s.items.map(card).join("")}</div></div>`).join("")}</section>`}).join("");
+document.getElementById("strata").innerHTML=LAYERS.filter(([L])=>MENU.some(s=>s.layer===L)).map(([L,,c])=>`<a href="#${L.toLowerCase()}" style="--c:${c}" data-l="${L}"><i></i>${L}</a>`).join("")+`<a class="adm" href="/admin">Admin</a>`;
+const sd=document.getElementById("seeds");sd.innerHTML=Array.from({length:22},()=>`<i style="left:${50+Math.random()*46}%;top:${18+Math.random()*70}%;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*10}s;transform:scale(${.7+Math.random()*.8})"></i>`).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll(".card").forEach(c=>io.observe(c));
+const nav=[...document.querySelectorAll(".strata a[data-l]")];
+let curL="";const activeLayer=()=>{let cur=null;document.querySelectorAll(".layer:not([hidden])").forEach(l=>{if(l.getBoundingClientRect().top<innerHeight*.4)cur=l});const L=cur?cur.dataset.layer:"";if(L===curL)return;curL=L;nav.forEach(a=>a.classList.toggle("on",a.dataset.l===L));const a=nav.find(a=>a.dataset.l===L);if(a){const st=a.parentNode;st.scrollTo({left:a.offsetLeft-st.clientWidth/2+a.offsetWidth/2,behavior:"smooth"})}};
+const main=document.getElementById("main"),svg=document.getElementById("rootsvg");let len=1,rp;
+const drawRoot=()=>{const H=main.offsetHeight,sm=innerWidth<600,X=sm?17:36;let d=`M${X} 0`,br="";const mt=main.getBoundingClientRect().top+scrollY;let y=0;
+ document.querySelectorAll(".sec h2").forEach((h,i)=>{if(!h.offsetParent)return;const hy=h.getBoundingClientRect().top+scrollY-mt+(sm?14:18),w=(i%2?1:-1)*(sm?5:9);d+=` C${X+w} ${(y+hy)/2-30},${X-w} ${(y+hy)/2+30},${X} ${hy}`;br+=`<path d="M${X} ${hy} q8 -2 ${sm?12:26} 2" stroke="var(--root)" stroke-width="1.6" fill="none" opacity=".75"/><circle cx="${X}" cy="${hy}" r="${sm?3:3.5}" fill="var(--acc)"/>`;y=hy});
+ d+=` C${X+6} ${y+80},${X-4} ${H-120},${X} ${H-60}`;
+ svg.innerHTML=`<path id="rp" d="${d}" stroke="var(--root)" stroke-width="${sm?2:2.4}" fill="none" stroke-linecap="round"/><g id="br">${br}</g>`;rp=svg.querySelector("#rp");len=rp.getTotalLength();rp.style.strokeDasharray=len;grow()};
+const grow=()=>{if(!rp)return;const r=main.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));rp.style.strokeDashoffset=len*(1-p);const lim=innerHeight*.6-r.top;svg.querySelectorAll("#br circle").forEach(c=>c.style.opacity=+c.getAttribute("cy")<lim?1:.15)};
+const ro=new ResizeObserver(()=>{drawRoot();activeLayer()});ro.observe(main);
+addEventListener("scroll",()=>{grow();activeLayer()},{passive:true});
+const F=new Set();const q=document.getElementById("q");
+const apply=()=>{const t=q.value.trim().toLowerCase(),dietF=["v","e","n"].filter(x=>F.has(x));let shown=0;
+ all.forEach(it=>{const ok=(!t||(it.n+" "+(it.x||"")+" "+it.sec).toLowerCase().includes(t))&&(!dietF.length||dietF.includes(it.d))&&(!F.has("hp")||(it.p||0)>=20)&&(!F.has("lo")||it.pr<150);document.querySelectorAll(`[data-id="${it.id}"]`).forEach(el=>{el.hidden=!ok;if(ok)el.classList.add("in")});if(ok)shown++});
+ document.querySelectorAll(".sec").forEach(s=>s.hidden=!s.querySelector("[data-id]:not([hidden])"));
+ document.querySelectorAll(".layer").forEach(l=>l.hidden=!l.querySelector(".sec:not([hidden])"));
+ document.getElementById("empty").style.display=shown?"none":"block";drawRoot();curL="";activeLayer()};
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.f;F.has(f)?F.delete(f):F.add(f);b.setAttribute("aria-pressed",F.has(f));apply()}));
+q.addEventListener("input",apply);
+let P={};try{P=JSON.parse(localStorage.getItem("rf-plate")||"{}")}catch(e){}
+const byId=Object.fromEntries(all.map(i=>[i.id,i]));Object.keys(P).forEach(k=>{if(!byId[k])delete P[k]});
+const plate=document.getElementById("plate"),tog=document.getElementById("ptoggle");
+const render=()=>{try{localStorage.setItem("rf-plate",JSON.stringify(P))}catch(e){}
+ const ids=Object.keys(P);let n=0,t=0,pro=0,kc=0;ids.forEach(k=>{const it=byId[k];n+=P[k];t+=it.pr*P[k];pro+=(it.p||0)*P[k];kc+=(it.k||0)*P[k]});
+ plate.classList.toggle("show",n>0);if(!n){plate.classList.remove("open");tog.setAttribute("aria-expanded","false")}
+ document.getElementById("psum").textContent=`${n} item${n===1?"":"s"}${pro?` · ${Math.round(pro)} g protein`:""}${kc?` · ${kc} kcal`:""}`;
+ document.getElementById("ptot").textContent="₹"+t.toLocaleString("en-IN");
+ document.getElementById("plist").innerHTML=ids.map(k=>`<li><span>${esc(byId[k].n)}</span><span class="q"><button data-dec="${k}" aria-label="One less">−</button><b style="min-width:22px;text-align:center">${P[k]}</b><button data-inc="${k}" aria-label="One more">+</button></span><b style="min-width:58px;text-align:right">₹${byId[k].pr*P[k]}</b></li>`).join("");
+ document.getElementById("pwa").href=`https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(orderText())}`;
+ document.querySelectorAll("[data-add]").forEach(b=>{const c=P[b.dataset.add];b.classList.toggle("has",!!c);b.textContent=c?"×"+c:"+"})};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-add],[data-inc],[data-dec]");if(!a)return;const k=a.dataset.add||a.dataset.inc||a.dataset.dec;
+ if(a.dataset.dec){P[k]--;if(P[k]<=0)delete P[k]}else P[k]=(P[k]||0)+1;render()});
+tog.addEventListener("click",()=>{const o=plate.classList.toggle("open");tog.setAttribute("aria-expanded",o)});
+document.getElementById("pclear").addEventListener("click",()=>{P={};render()});
+const orderText=()=>{const ids=Object.keys(P),t=ids.reduce((a,k)=>a+byId[k].pr*P[k],0);return "Hi Root Fuel, I'd like to order:\n"+ids.map(k=>`${P[k]} × ${byId[k].n} (₹${byId[k].pr*P[k]})`).join("\n")+`\nTotal: ₹${t}`};
+document.getElementById("pcopy").addEventListener("click",async e=>{const txt=orderText();
+ try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied ✓"}catch(err){e.target.textContent="Copy blocked: select the list"}setTimeout(()=>e.target.textContent="Copy order",2200)});
+render();
+if(location.hash){const h=document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}
+
+/* floating food line-art */
+{const S={avocado:'<svg viewBox="0 0 60 80"><path d="M30 4C18 4 14 22 10 36 5 54 12 76 30 76s25-22 20-40C46 22 42 4 30 4z"/><circle cx="30" cy="50" r="11"/><path d="M24 46c2-3 5-4 8-3"/></svg>',
+strawberry:'<svg viewBox="0 0 60 70"><path d="M30 66C14 54 6 40 8 26c2-9 12-12 22-8 10-4 20-1 22 8 2 14-6 28-22 40z"/><path d="M20 14c4 2 7 2 10 0 3 2 6 2 10 0M30 14V6"/><g stroke-width="2"><path d="M20 30h.1M30 28h.1M40 30h.1M24 40h.1M36 40h.1M30 50h.1M18 38h.1M42 38h.1"/></g></svg>',
+blueberry:'<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="20"/><path d="M25 14l3 6 6 1-5 4 2 6-6-3-6 3 2-6-5-4 6-1z"/></svg>',
+banana:'<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="18"/><g stroke-width="2"><path d="M30 24h.1M25 30h.1M35 30h.1M28 36h.1M33 36h.1"/></g></svg>',
+lime:'<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25"/><circle cx="30" cy="30" r="21"/><path d="M30 30V11M30 30l15-11M30 30l18 6M30 30l10 16M30 30l-10 16M30 30l-18 6M30 30L15 19"/></svg>',
+almond:'<svg viewBox="0 0 40 60"><path d="M20 4C8 16 6 36 10 48c3 7 17 7 20 0 4-12 2-32-10-44z"/><path d="M20 12c-4 10-4 22 0 34"/></svg>',
+mint:'<svg viewBox="0 0 60 80"><path d="M30 76V20"/><path d="M30 48C14 46 6 34 8 20c14 0 22 12 22 28zM30 40c16-2 24-14 22-28-14 0-22 12-22 28z"/><path d="M30 48L14 28M30 40l16-20"/></svg>',
+oat:'<svg viewBox="0 0 40 60"><ellipse cx="20" cy="30" rx="11" ry="24"/><path d="M20 10v40"/></svg>',
+chia:'<svg viewBox="0 0 60 60"><g stroke-width="3"><path d="M10 12h.1M24 8h.1M40 14h.1M16 28h.1M32 24h.1M48 30h.1M12 44h.1M28 40h.1M42 48h.1M22 54h.1"/></g></svg>',
+egg:'<svg viewBox="0 0 60 70"><path d="M30 4C16 4 6 26 6 42c0 14 11 24 24 24s24-10 24-24C54 26 44 4 30 4z"/><circle cx="30" cy="42" r="12"/></svg>',
+kiwi:'<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25"/><circle cx="30" cy="30" r="9"/><g stroke-width="2.2"><path d="M30 14h.1M41 19h.1M46 30h.1M41 41h.1M30 46h.1M19 41h.1M14 30h.1M19 19h.1"/></g></svg>',
+tomato:'<svg viewBox="0 0 60 60"><circle cx="30" cy="33" r="22"/><path d="M30 11l3 6 6-3-3 6 6 2-7 2M30 11l-3 6-6-3 3 6-6 2 7 2M30 11V4"/></svg>',
+broccoli:'<svg viewBox="0 0 60 70"><path d="M24 66l3-22M36 66l-3-22M24 66h12"/><path d="M14 40c-7 0-10-9-4-13-2-8 7-13 12-9 2-7 14-8 16 0 6-4 14 2 11 9 6 3 4 13-4 13z"/><path d="M22 30c2 3 6 4 8 2M34 26c2 3 6 3 8 1"/></svg>',
+peanut:'<svg viewBox="0 0 40 70"><path d="M20 4c-9 0-14 8-12 16 1 5 4 8 4 13s-5 9-5 17c0 9 6 16 13 16s13-7 13-16c0-8-5-12-5-17s3-8 4-13c2-8-3-16-12-16z"/><path d="M14 18h.1M24 14h.1M18 46h.1M26 52h.1" stroke-width="2"/></svg>',
+mushroom:'<svg viewBox="0 0 60 60"><path d="M6 30C6 16 16 6 30 6s24 10 24 24z"/><path d="M22 30v16c0 6 16 6 16 0V30"/><path d="M18 18h.1M34 14h.1M42 22h.1" stroke-width="2.4"/></svg>',
+chickpea:'<svg viewBox="0 0 50 50"><path d="M25 5c-12 0-20 9-20 20s9 20 20 20 20-8 20-19C45 16 38 12 33 13c0-5-3-8-8-8z"/><path d="M33 13c-2 3-6 4-9 3"/></svg>'};
+const keys=Object.keys(S),fl=document.getElementById("float");const rnd=(a,b)=>a+Math.random()*(b-a);
+const N=innerWidth<600?22:38;const items=Array.from({length:N},(_,i)=>{const k=keys[i%keys.length],sz=rnd(30,92);return {k,sz,x:rnd(0,96),y:rnd(0,100),sp:rnd(.04,.16)}});
+fl.innerHTML=items.map(t=>`<div class="f" style="left:${t.x}vw;top:0;width:${t.sz}px;height:${t.sz*1.2}px"><span style="display:block;width:100%;height:100%;--d:${rnd(16,30)}s;--dx:${rnd(-24,24)}px;--dy:${rnd(-34,-10)}px;--r0:${rnd(-30,30)}deg;--r1:${rnd(-30,30)}deg;--o:${rnd(.09,.17)}">${S[t.k]}</span></div>`).join("");
+const sd2=document.getElementById("seeds");sd2.insertAdjacentHTML("beforeend",Array.from({length:9},(_,i)=>{const k=keys[(i*3+1)%keys.length],sz=rnd(30,64);return `<div class="hf" style="left:${rnd(2,96)}%;top:${rnd(4,90)}%;width:${sz}px;height:${sz*1.2}px"><span style="--d:${rnd(14,26)}s;--dx:${rnd(-20,20)}px;--dy:${rnd(-28,-8)}px;--r0:${rnd(-30,30)}deg;--r1:${rnd(-30,30)}deg;--o:${rnd(.12,.2)}">${S[k]}</span></div>`}).join(""));
+sd2.querySelectorAll(".hf span").forEach(sp=>{const sv=sp.firstElementChild;["--d","--dx","--dy","--r0","--r1","--o"].forEach(v=>sv.style.setProperty(v,sp.style.getPropertyValue(v)))});
+fl.querySelectorAll(".f span").forEach(sp=>{const sv=sp.firstElementChild;["--d","--dx","--dy","--r0","--r1","--o"].forEach(v=>sv.style.setProperty(v,sp.style.getPropertyValue(v)))});
+const fs=[...fl.children];let tk=false;
+const par=()=>{tk=false;const y=scrollY,h=innerHeight,H=h*1.25;fs.forEach((f,i)=>{const t=items[i];const Y=((t.y/100*H-y*t.sp)%H+H)%H-h*.12;f.style.transform=`translate3d(0,${Y}px,0)`})};par();addEventListener("resize",par);
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(par)}},{passive:true});
+}
+})();
+</script>
+</body></html>

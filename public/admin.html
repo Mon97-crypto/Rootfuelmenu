@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Root Fuel Admin</title>
+<link rel="icon" href="/img/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin.css">
+</head><body>
+<header class="top">
+  <img src="/img/logo.webp" alt="" width="44" height="44">
+  <h1>Menu admin</h1>
+  <a href="/" class="btn quiet">View menu</a>
+  <button class="btn quiet" id="logout" hidden>Log out</button>
+</header>
+
+<main>
+  <p id="loading" class="muted">Loading…</p>
+
+  <form id="login" class="panel login" hidden>
+    <h2>Log in</h2>
+    <p class="muted" id="loginNote">Enter the admin password to edit the menu.</p>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn main">Log in</button>
+  </form>
+
+  <div id="editor" hidden>
+    <p class="warn" id="storageWarn" hidden><b>Changes can't be saved yet.</b> In Vercel, open this project's Storage tab, create a Blob store with Public access, connect it, then redeploy.</p>
+
+    <section class="panel">
+      <h2>Order number</h2>
+      <label for="phone">Diners call this number and send their WhatsApp orders to it</label>
+      <div class="phone"><input id="phone" type="tel" inputmode="tel" autocomplete="off"><a class="btn quiet" id="waTest" target="_blank" rel="noopener">Test on WhatsApp</a></div>
+      <p class="err" id="phoneErr" role="alert"></p>
+    </section>
+
+    <section>
+      <div class="mh"><h2>Menu items</h2><button class="btn main" id="addTop">Add item</button></div>
+      <div class="find"><input id="find" type="search" placeholder="Search items" aria-label="Search items"><select id="jump" aria-label="Show section"></select></div>
+      <div id="sections"></div>
+      <p class="muted" id="none" hidden>No items match that.</p>
+    </section>
+  </div>
+</main>
+
+<div class="save" id="save" role="status" hidden><span id="saveText"></span><button class="btn quiet" id="discard">Discard</button><button class="btn main" id="saveBtn">Save changes</button></div>
+
+<dialog id="itemDlg" aria-labelledby="itemTitle"><form id="itemForm" novalidate>
+  <h2 id="itemTitle"></h2>
+  <label for="fName">Name</label><input id="fName" maxlength="100">
+  <div class="two">
+    <div><label for="fPrice">Price (₹)</label><input id="fPrice" inputmode="numeric" maxlength="6"></div>
+    <div><label for="fSection">Section</label><select id="fSection"></select></div>
+  </div>
+  <fieldset><legend>Type</legend>
+    <label><input type="radio" name="diet" value="v"><span class="dot v"></span>Veg</label>
+    <label><input type="radio" name="diet" value="e"><span class="dot e"></span>Egg</label>
+    <label><input type="radio" name="diet" value="n"><span class="dot n"></span>Non-veg</label>
+  </fieldset>
+  <label for="fDesc">Description (optional)</label><textarea id="fDesc" rows="2" maxlength="300"></textarea>
+  <div class="three">
+    <div><label for="fK">Calories</label><input id="fK" inputmode="decimal"></div>
+    <div><label for="fP">Protein (g)</label><input id="fP" inputmode="decimal"></div>
+    <div><label for="fC">Carbs (g)</label><input id="fC" inputmode="decimal"></div>
+  </div>
+  <label for="fPhoto">Photo (optional)</label>
+  <div class="photo"><img id="fPreview" alt="" hidden><input id="fPhoto" type="file" accept="image/*"><button type="button" class="btn quiet" id="fNoPhoto" hidden>Remove photo</button></div>
+  <p class="err" id="itemErr" role="alert"></p>
+  <div class="end"><button type="button" class="btn quiet" data-close>Cancel</button><button class="btn main" id="itemOk"></button></div>
+</form></dialog>
+
+<dialog id="secDlg" aria-labelledby="secTitle"><form id="secForm" novalidate>
+  <h2 id="secTitle">Edit section heading</h2>
+  <label for="sName">Name</label><input id="sName" maxlength="80">
+  <label for="sNote">Note beside the name (optional)</label><input id="sNote" maxlength="80">
+  <p class="err" id="secErr" role="alert"></p>
+  <div class="end"><button type="button" class="btn quiet" data-close>Cancel</button><button class="btn main">Update heading</button></div>
+</form></dialog>
+<script src="/admin.js"></script>
+</body></html>
