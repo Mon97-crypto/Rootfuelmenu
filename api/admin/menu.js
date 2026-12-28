@@ -4,10 +4,16 @@ import { fail, json } from '../../lib/http.js';
 import { Conflict, readMenu, storageReady, writeMenu } from '../../lib/store.js';
 import { cleanMenu, InvalidMenu } from '../../lib/validate.js';
 
+// The address printed in QR codes: always the project's main one, never a preview or one-off deployment link.
+const siteUrl = (request) => {
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return host ? `https://${host}/` : new URL('/', request.url).href;
+};
+
 export async function GET(request) {
   if (!isAdmin(request)) return fail(401, 'Please log in.');
   try {
-    return json({ menu: await readMenu(), storageReady: storageReady() });
+    return json({ menu: await readMenu(), storageReady: storageReady(), siteUrl: siteUrl(request) });
   } catch (err) {
     console.error(err);
     return fail(503, 'The saved menu could not be read. Try again in a minute.');

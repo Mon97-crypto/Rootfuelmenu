@@ -119,6 +119,8 @@ const openEditor = async () => {
     const data = await api('/api/admin/menu');
     $('storageWarn').hidden = data.storageReady;
     message = ''; startFrom(data.menu);
+    siteUrl = data.siteUrl; $('qrUrl').href = siteUrl; $('qrUrl').textContent = siteUrl.replace(/^https?:\/\/|\/$/g, '');
+    RFPrint.qrCard($('qr'), siteUrl);
   } else drawAll();
   $('loading').hidden = true; $('login').hidden = true; $('editor').hidden = false; $('logout').hidden = false;
 };
@@ -267,6 +269,33 @@ $('secForm').addEventListener('submit', (e) => {
   editingSec.name = $('sName').value.trim(); editingSec.note = $('sNote').value.trim();
   $('secDlg').close(); drawSectionOptions(); drawList(); edited();
 });
+
+/* ---------- PDF and QR ---------- */
+let siteUrl = '';
+const download = (blob, name) => {
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+};
+document.querySelectorAll('[data-pdf]').forEach((btn) => btn.addEventListener('click', async () => {
+  const buttons = document.querySelectorAll('[data-pdf]'), size = btn.dataset.pdf;
+  buttons.forEach((b) => { b.disabled = true; });
+  $('printMsg').textContent = `Making the ${size.toUpperCase()} PDF…`;
+  try {
+    // Read the menu again so the PDF is right even if it was saved from another device.
+    const { menu } = await api('/api/admin/menu');
+    const { blob, pages, missing } = await RFPrint.menuPdf(menu, size, siteUrl);
+    download(blob, `root-fuel-menu-${size.toUpperCase()}-${new Date().toLocaleDateString('en-CA')}.pdf`);
+    $('printMsg').textContent = [`${size.toUpperCase()} PDF downloaded, ${plural(pages, 'page')}.`,
+      changes() ? 'Your unsaved changes are not in it. Save them, then download again.' : '',
+      missing ? `${plural(missing, 'photo')} could not be loaded and ${missing === 1 ? 'was' : 'were'} left out.` : ''].filter(Boolean).join(' ');
+  } catch (err) {
+    if (err.status === 401) { $('printMsg').textContent = ''; showLogin('Your login expired. Log in again; your unsaved changes are kept.'); }
+    else { console.error(err); $('printMsg').textContent = err.status === undefined ? 'The PDF could not be made. Check your connection and try again.' : err.message; }
+  }
+  buttons.forEach((b) => { b.disabled = false; });
+}));
+$('qrDl').addEventListener('click', () => $('qr').toBlob((b) => download(b, 'root-fuel-menu-QR.png'), 'image/png'));
 
 /* ---------- saving ---------- */
 const say = (msg, bad) => { message = msg; messageBad = !!bad; drawSaveBar(); };

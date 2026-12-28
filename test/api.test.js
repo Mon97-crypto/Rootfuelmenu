@@ -84,3 +84,12 @@ test('phone numbers', () => {
   assert.equal(normalizePhone('+44 20 7946 0958'), '+442079460958');
   for (const v of ['', '12345', '+91 814743444', 'call me', null]) assert.equal(normalizePhone(v), null);
 });
+
+test('the QR address is the main site, whatever address the admin page was opened on', async () => {
+  const cookie = await login();
+  const url = async () => (await (await admin.GET(req('GET', undefined, cookie))).json()).siteUrl;
+  assert.equal(await url(), 'http://x/');
+  process.env.VERCEL_PROJECT_PRODUCTION_URL = 'menu.example.com';
+  assert.equal(await url(), 'https://menu.example.com/');
+  delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
+});

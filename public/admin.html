@@ -37,6 +37,18 @@
       <p class="err" id="phoneErr" role="alert"></p>
     </section>
 
+    <section class="panel">
+      <h2>Print and QR</h2>
+      <div class="print">
+        <canvas id="qr" width="1600" height="1840" role="img" aria-label="QR code for the menu"></canvas>
+        <div>
+          <p class="muted">The PDF is made from the saved menu each time you download it. The QR code opens the menu at <a id="qrUrl" target="_blank" rel="noopener"></a> and is printed on the PDF too.</p>
+          <div class="dl"><button class="btn main" data-pdf="a4">Download A4 PDF</button><button class="btn main" data-pdf="a3">Download A3 PDF</button><button class="btn quiet" id="qrDl">Download QR code</button></div>
+          <p class="muted" id="printMsg" role="status"></p>
+        </div>
+      </div>
+    </section>
+
     <section>
       <div class="mh"><h2>Menu items</h2><button class="btn main" id="addTop">Add item</button></div>
       <div class="find"><input id="find" type="search" placeholder="Search items" aria-label="Search items"><select id="jump" aria-label="Show section"></select></div>
@@ -79,5 +91,8 @@
   <p class="err" id="secErr" role="alert"></p>
   <div class="end"><button type="button" class="btn quiet" data-close>Cancel</button><button class="btn main">Update heading</button></div>
 </form></dialog>
+<script src="/layers.js"></script>
+<script src="/vendor/qrcode-2.0.4.js"></script>
+<script src="/print.js"></script>
 <script src="/admin.js"></script>
 </body></html>

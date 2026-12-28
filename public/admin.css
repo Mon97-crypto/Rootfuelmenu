@@ -55,7 +55,10 @@ fieldset label{display:flex;align-items:center;gap:7px;margin:0;min-height:44px;
 input[type=radio]{accent-color:var(--acc);width:18px;height:18px}
 .photo{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.photo img{width:84px;height:84px;object-fit:cover;border-radius:12px}.photo input{flex:1 1 180px;font-size:15px}
 .end{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.print{display:flex;gap:20px;align-items:center;margin-top:14px}.print canvas{width:150px;height:auto;border-radius:12px;flex:none}
+.print a{color:var(--acc);overflow-wrap:anywhere}.dl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
 @media(max-width:640px){
+ .print{flex-direction:column;align-items:flex-start}.dl .btn{flex:1 0 100%}
  .it{grid-template-columns:52px 1fr auto auto;gap:8px 10px;padding:12px 0}
  .it .nm{grid-column:2/5}.it .th{grid-row:1/3}.it .price{grid-column:2}
  .it.gone .btn{grid-column:3/5}

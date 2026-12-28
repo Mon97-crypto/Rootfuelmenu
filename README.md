@@ -16,6 +16,10 @@ Changing `ADMIN_PASSWORD` and redeploying logs everyone out.
 `npm install`, then `npm run dev`. The admin password is `local-password`, and changes are saved in `.local-store`.
 `npm test` runs the checks.
 
+## Print and QR
+
+`/admin` makes the A4 and A3 PDFs and the QR code in the browser from the saved menu (`public/print.js`). The QR uses the project's main Vercel domain, so set the final domain before printing.
+
 ## How it works
 
 - `lib/default-menu.js` is the starting menu. After the first save in `/admin`, the saved menu is used instead, so edit there, not in the file.
