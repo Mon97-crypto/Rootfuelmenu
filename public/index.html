@@ -115,6 +115,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 <style>
 [hidden]{display:none!important}
 .goals{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:8px max(5vw,18px) 34px;background:var(--bg)}
+.goals{overflow:hidden}
 .goal{position:relative;overflow:hidden;min-height:176px;padding:18px;border:0;border-radius:22px 22px 90px 22px;background:var(--g);text-align:left;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;justify-content:flex-start}
 .strata a.adm{margin-left:auto;border:1px solid var(--line)}
 .goal b{display:block;font:700 25px/1.1 Fraunces,Georgia,serif;position:relative;z-index:1}
@@ -133,8 +134,15 @@ main{position:relative;min-height:80vh}
 .layer{position:relative;background:var(--soil);padding:clamp(34px,5vw,64px) max(5vw,18px) 76px clamp(64px,7vw,104px)}
 .edge{position:absolute;left:0;right:0;top:-43px;width:100%;height:44px;display:block;fill:var(--soil)}
 .stones{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.stones svg{position:absolute;fill:none;stroke:var(--c);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.1}
-.stones i{position:absolute;background:var(--c);opacity:.13;border-radius:58% 42% 50% 50%/55% 60% 40% 45%}
+.stones .d{position:absolute;inset:0;will-change:transform}
+.stones span{position:absolute;display:block}
+.stones svg{display:block;width:100%;height:100%;fill:var(--c);fill-opacity:.2;stroke:var(--c);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transform:rotate(var(--r0))}
+.stones i{position:absolute;background:var(--c);opacity:.16;border-radius:58% 42% 50% 50%/55% 60% 40% 45%}
+.d0 span{opacity:.22}.d1 span{opacity:.27}.d2 span{opacity:.62}
+.live .stones svg{animation:bob var(--d) ease-in-out var(--w8) infinite alternate}
+#sip .stones i{background:none;border:1.5px solid var(--c);border-radius:50%;opacity:.4}
+#sip.live .stones i{animation:rise var(--d) linear var(--w8) infinite}
+@keyframes rise{0%{transform:translateY(120px);opacity:0}25%{opacity:.45}80%{opacity:.35}100%{transform:translateY(-220px);opacity:0}}
 .lh{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;max-width:1240px;min-height:250px}
 .lh h2{font-size:clamp(60px,10.5vw,136px);letter-spacing:-.025em;line-height:.9}
 .lh .script{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1;margin-bottom:8px;color:var(--c)}
@@ -186,7 +194,7 @@ main{position:relative;min-height:80vh}
 @media(max-width:1000px){.goals{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){
  .goals{gap:10px;padding:4px 14px 22px}.goal{min-height:142px;padding:14px;border-radius:18px 18px 66px 18px}.goal b{font-size:20px}.goal span{font-size:14px;max-width:9ch;line-height:1.35}.goal img{width:104px;height:104px;right:-18px;bottom:-22px}
- .found{padding:10px 14px 34px 38px}.stones svg{opacity:.07}
+ .found{padding:10px 14px 34px 38px}.d0 span{opacity:.16}.d1 span{opacity:.18}.d2 span{opacity:.42}
  .layer{padding:26px 16px 62px 38px}.edge{top:-25px;height:26px}
  .lh{grid-template-columns:1fr;gap:10px;min-height:0}.lh h2{font-size:19vw}.lh .script{font-size:27px}
  .trio{order:-1;width:100%;height:58vw;max-height:270px}.trio img:nth-child(1){width:auto;height:92%}.trio img:nth-child(2){width:auto;height:66%;left:0}.trio img:nth-child(3){width:auto;height:52%;left:24%}
@@ -215,11 +223,12 @@ main,footer{position:relative;z-index:1}
 
 <style>
 footer{background:#0a1b12;padding:48px max(5vw,18px) 140px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;border-top:1px solid var(--line)}
+footer>div:not(.stones){position:relative}
 footer h3{font-size:22px;margin-bottom:8px}footer p{margin:0;color:var(--mute);font-size:15px}footer a{color:var(--acc)}
 footer .flogo{width:110px;height:110px;border-radius:50%}
 .legend{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}.legend span{display:flex;gap:8px;align-items:center}
 </style>
-<footer>
+<footer style="--c:#c9a77a"><div class="stones" data-n="2" aria-hidden="true"></div>
   <div><img class="flogo" src="/img/logo.webp" alt="Root Fuel logo" width="480" height="480" loading="lazy"><h3 class="script" style="font-size:32px;margin-top:10px">Thank you, visit again</h3><p>Good food is the foundation of a healthier, happier life.</p></div>
   <div><h3>Find us</h3><p>Sarjapura Rd, behind Max, near Cult Fit,<br>Choudadenahalli, Chambenahalli,<br>Bengaluru, Karnataka 562125</p></div>
   <div><h3>Call or order</h3><p><a data-phone href="tel:+918147434443">+91 81474 34443</a><br>Build your plate here, then send it to this number on WhatsApp.</p></div>
@@ -300,16 +309,21 @@ peanut:'<svg viewBox="0 0 40 70"><path d="M20 4c-9 0-14 8-12 16 1 5 4 8 4 13s-5 
 mushroom:'<svg viewBox="0 0 60 60"><path d="M6 30C6 16 16 6 30 6s24 10 24 24z"/><path d="M22 30v16c0 6 16 6 16 0V30"/><path d="M18 18h.1M34 14h.1M42 22h.1" stroke-width="2.4"/></svg>',
 chickpea:'<svg viewBox="0 0 50 50"><path d="M25 5c-12 0-20 9-20 20s9 20 20 20 20-8 20-19C45 16 38 12 33 13c0-5-3-8-8-8z"/><path d="M33 13c-2 3-6 4-9 3"/></svg>'};
 const EDGES=["M0 44V22C120 4 260 38 420 24S700 2 860 20s300 22 580-4v28z","M0 44V12c180 26 300 24 470 8s280-14 430 8 340 10 540-12v28z","M0 44V28C200 2 340 10 520 26s330 8 480-10 280-4 440 14v14z"];
-const stones=n=>{const ks=Object.keys(S);let h="";for(let i=0;i<9;i++){const a=(n*37+i*61)%100,sz=64+(n*29+i*47)%80;h+=`<svg viewBox="0 0 60 80" style="left:${i%3?70+a*.28:a*.6}%;top:${4+i*10.6}%;width:${sz}px;transform:rotate(${a*3.6}deg)">${S[ks[(n*3+i)%ks.length]].replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg>`}
- for(let i=0;i<16;i++){const a=(n*53+i*71)%100,w=8+(i*13+n*7)%26;h+=`<i style="left:${a}%;top:${(i*6.1+n*3)%98}%;width:${w}px;height:${w*.7}px;transform:rotate(${a*2}deg)"></i>`}return h};
+const THEME=[["blueberry","strawberry","almond","kiwi","chia","banana"],["egg","peanut","mushroom","broccoli","almond"],["chickpea","tomato","mint","chickpea","mushroom"],["avocado","lime","broccoli","tomato","mint"],["strawberry","oat","banana","blueberry","almond"],["lime","mint","kiwi","strawberry","blueberry"]];
+/* Three depths per section: far ones are small and faint, near ones large and quicker on scroll. H is the height to fill. */
+const stones=(n,H)=>{const ks=THEME[n%6],sm=innerWidth<600,gap=sm?84:52,out=["","",""];let seed=n*97+13;const rnd=(a,b)=>{seed=(seed*16807+11)%2147483647;return a+seed/2147483647*(b-a)};
+ for(let y=-60,i=0;y<H+500;y+=gap,i++){const d=i%3,sz=(sm?[34,52,78]:[42,70,112])[d]*rnd(.85,1.2),x=d<2?(i*38.2+rnd(-9,9)+100)%100:(i%2?rnd(96,100):rnd(sm?-4:0,3));
+  out[d]+=`<span style="left:${x-4}%;top:${y}px;width:${sz}px;height:${sz}px"><svg viewBox="0 0 60 80" style="--d:${rnd(5,10)}s;--w8:-${rnd(0,10)}s;--dx:${rnd(-36,36)}px;--dy:${rnd(-70,-30)}px;--r0:${rnd(-40,40)}deg;--r1:${rnd(-60,60)}deg">${S[ks[(i+(i/5|0))%ks.length]].replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg></span>`;
+  const w=rnd(7,n===5?30:24);out[(i+1)%3]+=`<i style="left:${rnd(1,98)}%;top:${y+rnd(0,gap)}px;width:${w}px;height:${n===5?w:w*.7}px;--d:${rnd(8,17)}s;--w8:-${rnd(0,17)}s"></i>`}
+ return out.map((h,d)=>`<div class="d d${d}">${h}</div>`).join("")};
 const value=()=>{const top=all.filter(i=>i.p&&i.img).map(i=>({i,v:i.p/i.pr*100})).sort((a,b)=>b.v-a.v).slice(0,5);if(top.length<3)return "";
  return `<div class="value"><h3>Most protein for your money</h3><p>Grams of protein you get for every ₹100, among dishes with a listed protein figure.</p><ol>${top.map(({i,v})=>`<li><div class="nm"><b>${esc(i.n)}</b><span>${i.p} g for ₹${i.pr}</span></div><div class="track" style="--w:${(v/top[0].v*100).toFixed(1)}%"><i></i><b>${v.toFixed(1)} g</b><img loading="lazy" src="${esc(src(i.img))}" alt=""></div></li>`).join("")}</ol></div>`};
 document.getElementById("layers").innerHTML=LAYERS.map(([L,sub,c,soil,lead],n)=>{const secs=MENU.filter(s=>s.layer===L);if(!secs.length)return "";const its=secs.flatMap(s=>s.items).filter(i=>i.img),pics=[...new Set([...lead.filter(k=>its.some(i=>i.img===k)),...its.map(i=>i.img)])].slice(0,3);
- return `<section class="layer" id="${L.toLowerCase()}" data-layer="${L}" style="--c:${c};--soil:${soil}"><svg class="edge" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="${EDGES[n%3]}"/></svg><div class="stones" aria-hidden="true">${stones(n)}</div><div class="lh"><div><span class="script">${sub}</span><h2>${L}</h2><div class="jump">${secs.map(s=>`<a href="#${esc(s.id)}">${esc(s.name)}</a>`).join("")}</div></div><div class="trio" aria-hidden="true">${pics.map(k=>`<img loading="lazy" src="${esc(src(k))}" alt="">`).join("")}</div></div>${secs.map(s=>`<div class="sec" id="${esc(s.id)}"><h3 class="st">${esc(s.name)}${s.note?`<small>${esc(s.note)}</small>`:""}</h3><div class="cards">${s.items.map(card).join("")}</div></div>`).join("")}${n?"":value()}</section>`}).join("");
+ return `<section class="layer" id="${L.toLowerCase()}" data-layer="${L}" style="--c:${c};--soil:${soil}"><svg class="edge" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="${EDGES[n%3]}"/></svg><div class="stones" data-n="${n}" aria-hidden="true"></div><div class="lh"><div><span class="script">${sub}</span><h2>${L}</h2><div class="jump">${secs.map(s=>`<a href="#${esc(s.id)}">${esc(s.name)}</a>`).join("")}</div></div><div class="trio" aria-hidden="true">${pics.map(k=>`<img loading="lazy" src="${esc(src(k))}" alt="">`).join("")}</div></div>${secs.map(s=>`<div class="sec" id="${esc(s.id)}"><h3 class="st">${esc(s.name)}${s.note?`<small>${esc(s.note)}</small>`:""}</h3><div class="cards">${s.items.map(card).join("")}</div></div>`).join("")}${n?"":value()}</section>`}).join("");
 document.getElementById("strata").innerHTML=LAYERS.filter(([L])=>MENU.some(s=>s.layer===L)).map(([L,,c])=>`<a href="#${L.toLowerCase()}" style="--c:${c}" data-l="${L}"><i></i>${L}</a>`).join("")+`<a class="adm" href="/admin">Admin</a>`;
 const TEST={v:i=>i.d==="v",e:i=>i.d==="e",n:i=>i.d==="n",hp:i=>(i.p||0)>=20,lo:i=>i.pr<150};
 {const cnt=f=>{const n=all.filter(f).length;return `${n} dish${n===1?"":"es"}`},G=[["hp","Build muscle","with 20 g+ protein","#6b2f20","monster"],["lo","Spend less","under ₹150","#6a4712","chaat"],["v","Eat veg","to choose from","#2f5c22","dragon"]],sip=all.filter(i=>MENU.some(s=>s.layer==="Sip"&&s.items.includes(i)));
-const g=document.getElementById("goals");g.innerHTML=G.filter(([f])=>all.some(TEST[f])).map(([f,t,d,c,im])=>`<button class="goal" data-goal="${f}" aria-pressed="false" style="--g:${c}"><b>${t}</b><span>${cnt(TEST[f])} ${d}</span><img src="/img/${im}.webp" alt=""></button>`).join("")+(sip.length?`<a class="goal" href="#sip" style="--g:#13566b"><b>Grab a drink</b><span>${sip.length} shakes, juices and teas</span><img src="/img/watermelon.webp" alt=""></a>`:"");g.hidden=false}
+const g=document.getElementById("goals");g.innerHTML=G.filter(([f])=>all.some(TEST[f])).map(([f,t,d,c,im])=>`<button class="goal" data-goal="${f}" aria-pressed="false" style="--g:${c}"><b>${t}</b><span>${cnt(TEST[f])} ${d}</span><img src="/img/${im}.webp" alt=""></button>`).join("")+(sip.length?`<a class="goal" href="#sip" style="--g:#13566b"><b>Grab a drink</b><span>${sip.length} shakes, juices and teas</span><img src="/img/watermelon.webp" alt=""></a>`:"");g.hidden=false;g.style.setProperty("--c","#f1d77a");g.insertAdjacentHTML("afterbegin",`<div class="stones" data-n="3" aria-hidden="true"></div>`)}
 const sd=document.getElementById("seeds");sd.innerHTML=Array.from({length:22},()=>`<i style="left:${50+Math.random()*46}%;top:${18+Math.random()*70}%;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*10}s;transform:scale(${.7+Math.random()*.8})"></i>`).join("");
 const nav=[...document.querySelectorAll(".strata a[data-l]")];
 let curL="";const activeLayer=()=>{let cur=null;document.querySelectorAll(".layer:not([hidden])").forEach(l=>{if(l.getBoundingClientRect().top<innerHeight*.4)cur=l});const L=cur?cur.dataset.layer:"";if(L===curL)return;curL=L;nav.forEach(a=>a.classList.toggle("on",a.dataset.l===L));const a=nav.find(a=>a.dataset.l===L);if(a){const st=a.parentNode;st.scrollTo({left:a.offsetLeft-st.clientWidth/2+a.offsetWidth/2,behavior:"smooth"})}};
@@ -368,9 +382,17 @@ if(location.hash){const h=document.getElementById(location.hash.slice(1));if(h)h
 
 /* line drawings drifting over the hero */
 {const keys=Object.keys(S);const rnd=(a,b)=>a+Math.random()*(b-a);
-const sd2=document.getElementById("seeds");sd2.insertAdjacentHTML("beforeend",Array.from({length:9},(_,i)=>{const k=keys[(i*3+1)%keys.length],sz=rnd(30,64);return `<div class="hf" style="left:${rnd(2,96)}%;top:${rnd(4,90)}%;width:${sz}px;height:${sz*1.2}px"><span style="--d:${rnd(14,26)}s;--dx:${rnd(-20,20)}px;--dy:${rnd(-28,-8)}px;--r0:${rnd(-30,30)}deg;--r1:${rnd(-30,30)}deg;--o:${rnd(.12,.2)}">${S[k]}</span></div>`}).join(""));
+const sd2=document.getElementById("seeds");sd2.insertAdjacentHTML("beforeend",Array.from({length:18},(_,i)=>{const k=keys[(i*3+1)%keys.length],sz=rnd(30,64);return `<div class="hf" style="left:${rnd(2,96)}%;top:${rnd(4,90)}%;width:${sz}px;height:${sz*1.2}px"><span style="--d:${rnd(14,26)}s;--dx:${rnd(-20,20)}px;--dy:${rnd(-28,-8)}px;--r0:${rnd(-30,30)}deg;--r1:${rnd(-30,30)}deg;--o:${rnd(.12,.2)}">${S[k]}</span></div>`}).join(""));
 sd2.querySelectorAll(".hf span").forEach(sp=>{const sv=sp.firstElementChild;["--d","--dx","--dy","--r0","--r1","--o"].forEach(v=>sv.style.setProperty(v,sp.style.getPropertyValue(v)))});
 }
+/* fill each section with ingredients once its height is known, drift only what is on screen, and shift depths on scroll */
+{const boxes=[...document.querySelectorAll(".stones")].map(el=>({el,sec:el.parentNode,ds:null}));
+boxes.forEach(b=>{b.el.innerHTML=stones(+b.el.dataset.n,b.sec.offsetHeight);b.ds=[...b.el.children]});
+const seen=new Set(),still=matchMedia("(prefers-reduced-motion:reduce)").matches;let busy=false;
+const shift=()=>{busy=false;boxes.forEach(b=>{if(!seen.has(b.sec))return;const past=Math.max(0,innerHeight-b.sec.getBoundingClientRect().top);b.ds.forEach((d,i)=>d.style.transform=`translate3d(0,${-Math.min(480,past*[.02,.06,.11][i])}px,0)`)})};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{e.target.classList.toggle("live",e.isIntersecting);seen[e.isIntersecting?"add":"delete"](e.target)});if(!still)shift()},{rootMargin:"100px"});
+boxes.forEach(b=>io.observe(b.sec));
+if(!still)addEventListener("scroll",()=>{if(!busy){busy=true;requestAnimationFrame(shift)}},{passive:true})}
 })();
 </script>
 </body></html>
